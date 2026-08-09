@@ -4005,3 +4005,191 @@ footer {
     }
 
 }
+/* =========================================================
+   META CITY — CITY NAVIGATION
+   ========================================================= */
+
+.city-dropdown {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.city-dropdown-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.city-dropdown-btn span {
+    font-size: 10px;
+    color: var(--accent);
+    transition: transform 0.3s ease;
+}
+
+.city-dropdown:hover .city-dropdown-btn span {
+    transform: rotate(180deg);
+}
+
+.city-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+
+    width: 240px;
+    padding: 8px;
+
+    background: rgba(10, 12, 15, 0.98);
+    border: 1px solid var(--border);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+
+    z-index: 9999;
+}
+
+.city-dropdown:hover .city-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.city-dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 14px 15px;
+
+    color: #8b8e94;
+    text-decoration: none;
+
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+
+    border-bottom: 1px solid rgba(255,255,255,0.035);
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+.city-dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.city-dropdown-menu a span {
+    width: 20px;
+    color: #4d5056;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.city-dropdown-menu a:hover {
+    color: var(--accent);
+    background: rgba(215, 255, 63, 0.045);
+    padding-left: 20px;
+}
+
+.city-dropdown-menu a:hover span {
+    color: var(--accent);
+}
+
+
+/* =========================================================
+   MOBILE CITY MENU
+   ========================================================= */
+
+.mobile-city {
+    width: 100%;
+}
+
+.mobile-city summary {
+    list-style: none;
+    cursor: pointer;
+
+    color: #bfc1c5;
+
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    padding: 18px 0;
+
+    transition: color 0.2s ease;
+}
+
+.mobile-city summary::-webkit-details-marker {
+    display: none;
+}
+
+.mobile-city summary::after {
+    content: "⌄";
+    float: right;
+
+    color: var(--accent);
+    font-size: 14px;
+
+    transition: transform 0.25s ease;
+}
+
+.mobile-city[open] summary {
+    color: var(--accent);
+}
+
+.mobile-city[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.mobile-city-links {
+    margin: 0 0 10px 12px;
+    padding-left: 15px;
+
+    border-left: 1px solid rgba(215, 255, 63, 0.2);
+}
+
+.mobile-city-links a {
+    display: block;
+
+    padding: 11px 0;
+
+    color: #73767c;
+    text-decoration: none;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+.mobile-city-links a:hover {
+    color: var(--accent);
+    padding-left: 6px;
+}
+
+
+/* =========================================================
+   MOBILE — HIDE DESKTOP CITY DROPDOWN
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .city-dropdown {
+        display: none;
+    }
+
+}
